@@ -48,7 +48,7 @@ const SocialIcons = () => {
 
   return (
     isVisible && (
-      <div className="fixed bottom-12 left-3 md:bottom-20 md:left-0.5 lg:bottom-[400px] lg:left-8 z-50 flex flex-col gap-3">
+      <div className="fixed lg:bottom-[300px] lg:left-8 z-50 flex flex-col gap-3">
         {socialLinks.map((link, index) => (
           <a
             key={index}

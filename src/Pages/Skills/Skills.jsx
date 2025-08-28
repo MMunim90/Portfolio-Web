@@ -11,11 +11,14 @@ import {
   FaFigma,
 } from "react-icons/fa";
 import {
-  SiTailwindcss,
-  SiExpress,
-  SiMongodb,
-  SiFirebase,
-  SiPostman,
+  SiTailwindcss, 
+  SiExpress, 
+  SiMongodb, 
+  SiFirebase, 
+  SiPostman, 
+  SiJsonwebtokens, 
+  SiStripe ,
+  SiNextdotjs ,
 } from "react-icons/si";
 import Marquee from "react-fast-marquee";
 
@@ -26,12 +29,15 @@ const skills = {
     { name: "JavaScript", icon: <FaJs className="text-yellow-400" /> },
     { name: "React.js", icon: <FaReact className="text-cyan-400" /> },
     { name: "Tailwind", icon: <SiTailwindcss className="text-teal-400" /> },
+    { name: "Next.js", icon: <SiNextdotjs className="text-black dark:text-white" /> },
   ],
   Backend: [
     { name: "Node.js", icon: <FaNodeJs className="text-green-500" /> },
     { name: "Express.js", icon: <SiExpress className="text-gray-400" /> },
     { name: "MongoDB", icon: <SiMongodb className="text-green-600" /> },
     { name: "Firebase", icon: <SiFirebase className="text-yellow-500" /> },
+    { name: "JWT", icon: <SiJsonwebtokens className="text-red-500" /> },
+    { name: "Stripe", icon: <SiStripe className="text-purple-500" /> },
   ],
   Tools: [
     { name: "Git", icon: <FaGitAlt className="text-orange-400" /> },
@@ -66,7 +72,7 @@ const Skills = () => {
               {items.map((skill) => (
                 <div
                   key={skill.name}
-                  className="bg-gray-800 rounded-2xl p-6 shadow-lg flex flex-col items-center justify-center text-center w-40 ml-32"
+                  className="bg-gray-800 rounded-2xl p-6 shadow-lg flex flex-col items-center justify-center text-center w-40 ml-4 md:ml-16 lg:ml-32 opacity-80"
                 >
                   <div className="text-4xl mb-3">{skill.icon}</div>
                   <span className="font-semibold text-lg">{skill.name}</span>

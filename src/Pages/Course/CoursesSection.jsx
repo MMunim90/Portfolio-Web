@@ -3,7 +3,8 @@ import fullStackImg from "../../assets/Full Stack.jpg"
 import reactImg from "../../assets/react_basic certificate.jpg"
 import webImg from "../../assets/dreamland it web certificate.jpg"
 import codeInPlaceImg from "../../assets/code in place.jpg"
-import BYEIImg from "../../assets/BYEI.png"
+// import BYEIImg from "../../assets/BYEI.png"
+import ph from "../../assets/ph.jpg"
 import arduinoImg from "../../assets/arduino certificate.jpg"
 import { FaClock } from "react-icons/fa";
 
@@ -40,18 +41,27 @@ const courses = [
     name: "Full Stack Development with MERN",
     under: "Grameenphone Academy",
     duration: "8 Hours",
-    desc: "Learned React, Express, Firebase, Node JS, MongoDB basic.",
+    desc: "Learned HTML, CSS, JS, Tailwind, React, Express, Firebase, Node JS, MongoDB basic.",
     image: fullStackImg,
     verifyLink: "https://www.linkedin.com/posts/m-munim_fullstackdeveloper-mern-webdevelopment-activity-7348170399307730945-UXs8?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEPgP-oB7SLMOkW3JMzQ4IGwR9MJq5mKFwU",
   },
+  // {
+  //   id: 5,
+  //   name: "Green Day Training (GDT)",
+  //   under: "Bangladesh Youth Environmental Initiative (BYEI) & Bangladesh Earth Olympiad (BEO)",
+  //   duration: "1 Day",
+  //   desc: "Learned environmental education, sustainability, and climate changes on nature ",
+  //   image: BYEIImg,
+  //   verifyLink: "https://www.linkedin.com/posts/m-munim_bangladesh-youth-environmental-initiative-activity-7313451273381416960-njAF?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEPgP-oB7SLMOkW3JMzQ4IGwR9MJq5mKFwU",
+  // },
   {
     id: 5,
-    name: "Green Day Training (GDT)",
-    under: "Bangladesh Youth Environmental Initiative (BYEI) & Bangladesh Earth Olympiad (BEO)",
-    duration: "1 Day",
-    desc: "Learned environmental education, sustainability, and climate changes on nature ",
-    image: BYEIImg,
-    verifyLink: "https://www.linkedin.com/posts/m-munim_bangladesh-youth-environmental-initiative-activity-7313451273381416960-njAF?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEPgP-oB7SLMOkW3JMzQ4IGwR9MJq5mKFwU",
+    name: "Complete Web Development Course",
+    under: "Programming Hero",
+    duration: "6 Month +",
+    desc: "I gained hands-on experience with JavaScript (ES6), HTML 5, CSS 3, Tailwind CSS, React.js, Node.js, Express.js MongoDB, and Next.js.",
+    image: ph,
+    verifyLink: "https://www.linkedin.com/posts/m-munim_webdevelopment-react-javascript-activity-7366417272019615744-6UaC?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEPgP-oB7SLMOkW3JMzQ4IGwR9MJq5mKFwU",
   },
   {
     id: 6,
