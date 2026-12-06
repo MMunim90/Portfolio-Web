@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
+import { FaDiscord } from "react-icons/fa6";
 import { SiSololearn } from "react-icons/si";
 import { ArrowUpRight, MapPin, Download } from "lucide-react";
 import TextTransition, { presets } from "react-text-transition";
@@ -28,6 +29,16 @@ const Intro = () => {
       name: "SoloLearn",
       url: "https://www.sololearn.com/en/profile/29786474",
       icon: <SiSololearn />,
+    },
+    {
+      name: "YouTube",
+      url: "https://www.youtube.com/@learnlogicwithmunim",
+      icon: <FaYoutube />,
+    },
+    {
+      name: "Discord",
+      url: "https://discord.com/users/_munim_",
+      icon: <FaDiscord />,
     },
   ];
 

@@ -82,7 +82,7 @@ const Education = () => {
       }}
     >
       <div className="sticky top-0 h-screen flex items-center">
-        <div className="max-w-6xl w-full mx-auto">
+        <div className="max-w-7xl w-full mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
             <div>
               <p className="text-sm font-medium tracking-[0.2em] uppercase text-[var(--color-accent)] mb-4">
