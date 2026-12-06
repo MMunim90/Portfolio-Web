@@ -8,9 +8,9 @@ const Navbar = () => {
   const navItems = [
     { name: "Home", to: "home" },
     { name: "About", to: "about" },
-    { name: "Projects", to: "projects" },
     { name: "Skills", to: "skills" },
     { name: "Education", to: "education" },
+    { name: "Projects", to: "projects" },
     { name: "Courses", to: "courses" },
     { name: "Contact", to: "contact" },
   ];
