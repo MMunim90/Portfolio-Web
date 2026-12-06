@@ -47,26 +47,6 @@ Here are a few projects featured on my portfolio:
 
 Explore the live website for screenshots, project details, and source code links.
 
-## 💻 Run Locally
-
-Want to explore the source code or run the project on your machine?
-
-```bash
-# Clone the repository
-git clone https://github.com/MMunim90/portfolio.git
-
-# Navigate to the project
-cd portfolio
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-
-The development server will provide a local URL where you can view the website.
-
 ## 📬 Let's Connect
 
 I'm always open to learning, sharing ideas, collaborating, and connecting with fellow developers.
@@ -78,7 +58,5 @@ I'm always open to learning, sharing ideas, collaborating, and connecting with f
 - Email: [shahan.al.munim@gmail.com](mailto:shahan.al.munim@gmail.com)
 
 ---
-
-If you like my work, consider giving this repository a ⭐.
 
 **Built with curiosity and consistency by Munim.**
