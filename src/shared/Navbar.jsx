@@ -1,13 +1,12 @@
-
 import React from "react";
 import { Link as RouterLink } from "react-router";
 import { Link as ScrollLink } from "react-scroll";
-import { Menu, Download } from "lucide-react";
+import { Menu, Download, ArrowUpRight } from "lucide-react";
 import logo from "../assets/logo.png";
 
 const Navbar = () => {
   const navItems = [
-    { name: "Intro", to: "home" },
+    { name: "Home", to: "home" },
     { name: "About", to: "about" },
     { name: "Projects", to: "projects" },
     { name: "Skills", to: "skills" },
@@ -16,91 +15,97 @@ const Navbar = () => {
     { name: "Contact", to: "contact" },
   ];
 
-  const navigationLinks = (mobile = false) =>
-    navItems.map((item) => (
-      <li key={item.to}>
-        <ScrollLink
-          to={item.to}
-          smooth={true}
-          duration={500}
-          offset={-75}
-          spy={true}
-          activeClass="text-blue-600"
-          className={`cursor-pointer transition-colors duration-200
-            hover:text-blue-600
-            ${mobile ? "block py-3 px-4" : "px-3 py-2"}
-          `}
-        >
-          {item.name}
-        </ScrollLink>
-      </li>
-    ));
+  const resumeLink =
+    "https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link";
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200/80 bg-white/95 backdrop-blur-md">
-      <nav className="navbar min-h-16 px-4 lg:px-16 max-w-[1600px] mx-auto">
+    <header className="sticky top-0 z-50 bg-primary backdrop-blur-xl">
+      <nav className="max-w-[1500px] mx-auto px-5 md:px-10 lg:px-16 h-[76px] flex items-center justify-between">
+        {/* Brand */}
+        <RouterLink to="/" className="flex items-center gap-2 group shrink-0">
+          <img src={logo} alt="MMunim" className="w-9 h-9 object-contain" />
 
-        {/* Logo */}
-        <div className="navbar-start">
-          <RouterLink
-            to="/"
-            className="flex items-center gap-2.5 text-gray-900 transition-opacity hover:opacity-75"
-          >
-            <img
-              src={logo}
-              alt="MMunim logo"
-              className="h-10 w-auto object-contain"
-            />
-            <span className="text-xl font-bold tracking-tight">
-              MMunim<span className="text-blue-600">.dev</span>
-            </span>
-          </RouterLink>
-        </div>
+          <span className="text-xl font-bold tracking-tight text-content-primary">
+            munim<span className="text-accent">.</span>
+          </span>
+        </RouterLink>
 
         {/* Desktop Navigation */}
-        <div className="navbar-center hidden xl:flex">
-          <ul className="menu menu-horizontal items-center gap-1 text-sm font-medium text-gray-600">
-            {navigationLinks()}
+        <div className="hidden lg:flex items-center">
+          <ul className="flex items-center gap-1 p-1.5 rounded-full border border-line bg-surface-secondary">
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <ScrollLink
+                  to={item.to}
+                  smooth={true}
+                  duration={500}
+                  offset={-76}
+                  spy={true}
+                  activeClass="!bg-primary !text-accent !shadow-sm"
+                  className="block cursor-pointer rounded-full px-3.5 py-2 text-[13px] font-medium text-content-secondary transition-all duration-200 hover:text-content-primary"
+                >
+                  {item.name}
+                </ScrollLink>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Right Side */}
-        <div className="navbar-end gap-3">
-
-          {/* Resume Button */}
+        {/* Right Actions */}
+        <div className="flex items-center gap-3">
+          {/* Resume */}
           <a
-            href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
+            href={resumeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-800 transition-all duration-200 hover:border-blue-600 hover:bg-blue-50 hover:text-blue-600"
+            className="hidden lg:inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] transition-all duration-300"
           >
-            <Download size={16} />
+            <Download size={15} />
             Resume
+            <ArrowUpRight size={14} />
           </a>
 
-          {/* Mobile Navigation */}
-          <div className="dropdown dropdown-end xl:hidden">
+          {/* Mobile Menu */}
+          <div className="dropdown dropdown-end lg:hidden">
             <button
               tabIndex={0}
               type="button"
               aria-label="Open navigation menu"
-              className="btn btn-ghost btn-square text-gray-700 hover:bg-gray-100"
+              className="flex items-center justify-center w-10 h-10 rounded-full border border-line text-content-secondary hover:bg-surface-muted hover:text-content-primary transition-colors"
             >
-              <Menu size={23} />
+              <Menu size={20} />
             </button>
 
             <ul
               tabIndex={0}
-              className="menu dropdown-content mt-4 z-[1] w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-lg text-sm font-medium text-gray-700"
+              className="dropdown-content menu mt-4 z-[1] w-60 rounded-2xl border border-line bg-primary p-3 shadow-xl shadow-black/5 text-sm"
             >
-              {navigationLinks(true)}
+              <li className="px-3 py-2 text-xs font-semibold uppercase tracking-widest text-content-muted">
+                Navigation
+              </li>
 
-              <li className="border-t border-gray-100 mt-2 pt-2">
+              {navItems.map((item) => (
+                <li key={item.to}>
+                  <ScrollLink
+                    to={item.to}
+                    smooth={true}
+                    duration={500}
+                    offset={-76}
+                    spy={true}
+                    activeClass="!bg-accent-light !text-accent"
+                    className="rounded-lg px-3 py-3 text-content-secondary hover:bg-surface-secondary hover:text-accent"
+                  >
+                    {item.name}
+                  </ScrollLink>
+                </li>
+              ))}
+
+              <li className="border-t border-line mt-2 pt-2 lg:hidden">
                 <a
-                  href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
+                  href={resumeLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 py-3 px-4 text-blue-600"
+                  className="flex items-center gap-2 rounded-lg px-3 py-3 text-accent"
                 >
                   <Download size={16} />
                   Download Resume

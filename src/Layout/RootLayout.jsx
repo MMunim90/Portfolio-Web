@@ -9,7 +9,7 @@ const RootLayout = () => {
   return (
     <div>
       <Navbar></Navbar>
-      <div className="bg-[url('https://i.ibb.co/sdnBcMS5/bg.gif')]">
+      <div>
         <Outlet></Outlet>
       </div>
       <Footer></Footer>
