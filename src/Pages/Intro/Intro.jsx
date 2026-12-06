@@ -1,131 +1,186 @@
+
 import React from "react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-import profilePic from "../../assets/munim.jpg";
-import { Typewriter } from "react-simple-typewriter";
 import { SiSololearn } from "react-icons/si";
-import { IoIosArrowDown } from "react-icons/io";
-// import bgPic from "../../assets/bg.gif";
+import { ArrowUpRight, MapPin, Download } from "lucide-react";
+import { Typewriter } from "react-simple-typewriter";
+import profilePic from "../../assets/munim.jpg";
 
 const Intro = () => {
+  const socials = [
+    {
+      name: "GitHub",
+      url: "https://github.com/MMunim90",
+      icon: <FaGithub />,
+    },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/in/m-munim/",
+      icon: <FaLinkedin />,
+    },
+    {
+      name: "Twitter",
+      url: "https://x.com/__munim__",
+      icon: <FaTwitter />,
+    },
+    {
+      name: "SoloLearn",
+      url: "https://www.sololearn.com/en/profile/29786474",
+      icon: <SiSololearn />,
+    },
+  ];
+
   return (
-      <section
-        id="home"
-        className="min-h-screen text-base-content flex flex-col-reverse lg:flex-row items-center justify-around px-6 md:px-12 lg:px-24 py-6"
-      >
-        {/* Left Side: Text Content */}
-        <div className="max-w-xl space-y-6 text-center md:text-left">
-          <h1 className="text-3xl md:text-5xl font-bold text-primary">
-            MD. SHAHAN AL MUNIM
-          </h1>
-          <h2 className="text-2xl font-bold text-white">
-            I'm{" "}
-            <span className="text-primary">
-              <Typewriter
-                words={[
-                  "Junior Full Stack Developer",
-                  "Programming Enthusiast",
-                  "MERN Stack Developer",
-                  "Tech Explorer",
-                  "Problem Solver",
-                ]}
-                loop={true}
-                cursor
-                cursorStyle="|"
-                typeSpeed={70}
-                deleteSpeed={70}
-                delaySpeed={3000}
-              />
-            </span>
-          </h2>
-          <p className="text-lg text-gray-300 leading-relaxed">
-            I craft responsive web interfaces using modern JavaScript tools and
-            love building elegant, user-friendly experiences. Currently focusing
-            on React.js and UI-driven design.
-          </p>
+    <section
+      id="home"
+      className="min-h-screen bg-white text-[#171717] px-6 md:px-12 lg:px-24 flex items-center py-20"
+    >
+      <div className="max-w-7xl w-full mx-auto">
 
-          <div className="flex flex-col md:flex-row items-center gap-4 pt-4 justify-center md:justify-start">
-            <a
-              href="#contact"
-              className="btn btn-outline border-primary hover:bg-primary text-white transition border-2"
-            >
-              Let’s Connect
-            </a>
+        {/* Top Label */}
+        <div className="flex items-center justify-between border-b border-gray-200 pb-5 mb-12">
+          <span className="text-xs md:text-sm font-medium tracking-[0.2em] uppercase text-gray-500">
+            Portfolio / 2026
+          </span>
 
-            <a
-              href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline border-none bg-primary hover:bg-indigo-700 text-white transition"
-            >
-              Download Resume
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1lUTCNzZmZODqheKgVDZQUQzU4iAYQ7D1/view?usp=drive_link"
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline border-none bg-primary hover:bg-indigo-700 text-white transition"
-            >
-              Download CV
-            </a>
-          </div>
-
-          {/* Social Media Buttons */}
-          <div className="flex gap-6 pt-8 justify-center md:justify-start text-white text-2xl">
-            <a
-              href="https://github.com/MMunim90"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="hover:text-primary transition animate-bounce"
-              style={{ animationDelay: "0.2s" }}
-            >
-              <FaGithub size={35} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/m-munim/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="hover:text-primary transition animate-bounce"
-              style={{ animationDelay: "0.4s" }}
-            >
-              <FaLinkedin size={35} />
-            </a>
-            <a
-              href="https://x.com/__munim__"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Twitter"
-              className="hover:text-primary transition animate-bounce"
-              style={{ animationDelay: "0.6s" }}
-            >
-              <FaTwitter size={35} />
-            </a>
-            <a
-              href="https://www.sololearn.com/en/profile/29786474"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Sololearn"
-              className="hover:text-primary transition animate-spin"
-            >
-              <SiSololearn size={35} />
-            </a>
+          <div className="flex items-center gap-2 text-sm text-gray-500">
+            <MapPin size={15} />
+            Bangladesh
           </div>
         </div>
 
-        <p className="mt-160 animate-bounce text-primary text-2xl font-bold justify-center hidden lg:inline"><IoIosArrowDown size={40}/></p>
+        {/* Main Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-        {/* Right: Image */}
-        <div className="my-10 lg:my-0">
-          <img
-            src={profilePic}
-            alt="MD. SHAHAN AL MUNIM"
-            className="w-56 h-56 md:w-64 md:h-64 lg:w-[450px] lg:h-[450px] object-cover rounded-full shadow-lg border-5 border-primary"
-          />
+          {/* Left Content */}
+          <div className="lg:col-span-8 order-2 lg:order-1">
+
+            <p className="text-sm font-medium text-blue-600 mb-5 tracking-wide">
+              HELLO, I'M
+            </p>
+
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[100px] font-bold leading-[0.95] tracking-[-0.06em]">
+              SHAHAN
+              <br />
+              AL MUNIM<span className="text-blue-600">.</span>
+            </h1>
+
+            <div className="mt-8 flex flex-wrap items-center gap-2 text-xl md:text-2xl font-medium text-gray-600">
+              <span>Building as a</span>
+              <span className="text-blue-600">
+                <Typewriter
+                  words={[
+                    "Full Stack Developer",
+                    "MERN Developer",
+                    "Problem Solver",
+                    "Programming Enthusiast",
+                  ]}
+                  loop
+                  cursor
+                  cursorStyle="|"
+                  typeSpeed={70}
+                  deleteSpeed={50}
+                  delaySpeed={2500}
+                />
+              </span>
+            </div>
+
+            <p className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-gray-500">
+              I enjoy turning ideas into functional digital experiences.
+              Focused on JavaScript, React, and modern web technologies,
+              with a strong passion for problem-solving and continuous learning.
+            </p>
+
+            {/* Actions */}
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-3 bg-[#171717] text-white px-6 py-3.5 rounded-full text-sm font-medium hover:bg-blue-600 transition-all duration-300"
+              >
+                Let's talk
+                <ArrowUpRight size={17} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </a>
+
+              <a
+                href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:border-blue-600 hover:text-blue-600 transition-all"
+              >
+                <Download size={16} />
+                Resume
+              </a>
+
+              <a
+                href="https://drive.google.com/file/d/1lUTCNzZmZODqheKgVDZQUQzU4iAYQ7D1/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors"
+              >
+                View CV ↗
+              </a>
+            </div>
+
+            {/* Social Links */}
+            <div className="mt-12 pt-6 border-t border-gray-200 flex flex-wrap items-center gap-6">
+              <span className="text-xs uppercase tracking-widest text-gray-400">
+                Find me on
+              </span>
+
+              {socials.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className="text-xl text-gray-500 hover:text-blue-600 transition-all duration-200 hover:-translate-y-1"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Content: Portrait */}
+          <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center lg:justify-end">
+
+            <div className="relative w-64 h-80 sm:w-72 sm:h-96 lg:w-full lg:max-w-[340px]">
+
+              <div className="absolute inset-0 translate-x-4 translate-y-4 border border-gray-300 rounded-2xl"></div>
+
+              <div className="relative w-full h-full overflow-hidden rounded-2xl bg-gray-100">
+                <img
+                  src={profilePic}
+                  alt="MD. Shahan Al Munim"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="absolute -bottom-5 -left-5 bg-white border border-gray-200 rounded-xl px-4 py-3 shadow-sm">
+                <p className="text-xs text-gray-400 uppercase tracking-wider">
+                  Currently
+                </p>
+                <p className="text-sm font-semibold text-gray-800 mt-1">
+                  Learning & Building
+                </p>
+              </div>
+
+            </div>
+          </div>
+
         </div>
-      </section>
+
+        {/* Bottom Information */}
+        <div className="mt-20 pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between gap-3 text-xs text-gray-400 uppercase tracking-widest">
+          <span>Developer · Problem Solver · Learner</span>
+          <span>Scroll to explore ↓</span>
+        </div>
+
+      </div>
+    </section>
   );
 };
 

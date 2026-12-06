@@ -1,135 +1,116 @@
+
 import React from "react";
 import { Link as RouterLink } from "react-router";
 import { Link as ScrollLink } from "react-scroll";
+import { Menu, Download } from "lucide-react";
 import logo from "../assets/logo.png";
 
 const Navbar = () => {
-  const navItems = (
-    <>
-      <li>
+  const navItems = [
+    { name: "Intro", to: "home" },
+    { name: "About", to: "about" },
+    { name: "Projects", to: "projects" },
+    { name: "Skills", to: "skills" },
+    { name: "Education", to: "education" },
+    { name: "Courses", to: "courses" },
+    { name: "Contact", to: "contact" },
+  ];
+
+  const navigationLinks = (mobile = false) =>
+    navItems.map((item) => (
+      <li key={item.to}>
         <ScrollLink
-          to="home"
+          to={item.to}
           smooth={true}
           duration={500}
-          className="cursor-pointer"
+          offset={-75}
+          spy={true}
+          activeClass="text-blue-600"
+          className={`cursor-pointer transition-colors duration-200
+            hover:text-blue-600
+            ${mobile ? "block py-3 px-4" : "px-3 py-2"}
+          `}
         >
-          Intro
+          {item.name}
         </ScrollLink>
       </li>
-      <li>
-        <ScrollLink
-          to="about"
-          smooth={true}
-          duration={500}
-          className="cursor-pointer"
-        >
-          About
-        </ScrollLink>
-      </li>
-      <li>
-        <ScrollLink
-          to="projects"
-          smooth={true}
-          duration={500}
-          className="cursor-pointer"
-        >
-          Projects
-        </ScrollLink>
-      </li>
-      <li>
-        <ScrollLink
-          to="skills"
-          smooth={true}
-          duration={500}
-          className="cursor-pointer"
-        >
-          Skills
-        </ScrollLink>
-      </li>
-      <li>
-        <ScrollLink
-          to="education"
-          smooth={true}
-          duration={500}
-          className="cursor-pointer"
-        >
-          Education
-        </ScrollLink>
-      </li>
-      <li>
-        <ScrollLink
-          to="courses"
-          smooth={true}
-          duration={500}
-          className="cursor-pointer"
-        >
-          Courses
-        </ScrollLink>
-      </li>
-      <li>
-        <ScrollLink
-          to="contact"
-          smooth={true}
-          duration={500}
-          className="cursor-pointer"
-        >
-          Contact
-        </ScrollLink>
-      </li>
-    </>
-  );
+    ));
 
   return (
-    <div className="navbar bg-gray-800 shadow-md sticky top-0 z-50 text-white px-4 lg:px-16">
-      <div className="navbar-start">
-        <RouterLink
-          to="/"
-          className="font-bold text-xl text-white flex items-center gap-2"
-        >
-          <img src={logo} alt="" className="w-10 h-12" />
-          <p>MMunim.dev</p>
-        </RouterLink>
-      </div>
-      <div className="navbar-end">
-        <div className="hidden lg:flex">
-          <ul className="menu menu-horizontal px-1 gap-2">{navItems}</ul>
-        </div>
-        <div className="dropdown dropdown-end lg:hidden">
-          <label tabIndex={0} className="btn btn-ghost">
-            {/* Hamburger icon */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </label>
-          <ul
-            tabIndex={0}
-            className="menu dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 text-base-content"
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200/80 bg-white/95 backdrop-blur-md">
+      <nav className="navbar min-h-16 px-4 lg:px-16 max-w-[1600px] mx-auto">
+
+        {/* Logo */}
+        <div className="navbar-start">
+          <RouterLink
+            to="/"
+            className="flex items-center gap-2.5 text-gray-900 transition-opacity hover:opacity-75"
           >
-            {navItems}
+            <img
+              src={logo}
+              alt="MMunim logo"
+              className="h-10 w-auto object-contain"
+            />
+            <span className="text-xl font-bold tracking-tight">
+              MMunim<span className="text-blue-600">.dev</span>
+            </span>
+          </RouterLink>
+        </div>
+
+        {/* Desktop Navigation */}
+        <div className="navbar-center hidden xl:flex">
+          <ul className="menu menu-horizontal items-center gap-1 text-sm font-medium text-gray-600">
+            {navigationLinks()}
           </ul>
         </div>
-      </div>
-      <a
-        href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
-        download
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn btn-outline border-none bg-primary hover:bg-indigo-700 text-white transition hidden lg:block pt-2 ml-6"
-      >
-        Download Resume
-      </a>
-    </div>
+
+        {/* Right Side */}
+        <div className="navbar-end gap-3">
+
+          {/* Resume Button */}
+          <a
+            href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-800 transition-all duration-200 hover:border-blue-600 hover:bg-blue-50 hover:text-blue-600"
+          >
+            <Download size={16} />
+            Resume
+          </a>
+
+          {/* Mobile Navigation */}
+          <div className="dropdown dropdown-end xl:hidden">
+            <button
+              tabIndex={0}
+              type="button"
+              aria-label="Open navigation menu"
+              className="btn btn-ghost btn-square text-gray-700 hover:bg-gray-100"
+            >
+              <Menu size={23} />
+            </button>
+
+            <ul
+              tabIndex={0}
+              className="menu dropdown-content mt-4 z-[1] w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-lg text-sm font-medium text-gray-700"
+            >
+              {navigationLinks(true)}
+
+              <li className="border-t border-gray-100 mt-2 pt-2">
+                <a
+                  href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 py-3 px-4 text-blue-600"
+                >
+                  <Download size={16} />
+                  Download Resume
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
   );
 };
 
