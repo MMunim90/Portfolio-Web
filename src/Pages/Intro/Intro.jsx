@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { SiSololearn } from "react-icons/si";
@@ -99,7 +98,7 @@ const Intro = () => {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-3 bg-content-primary text-white px-6 py-3.5 rounded-full text-sm font-medium hover:bg-accent-hover transition-all duration-300"
+                className="group hidden sm:inline-flex items-center gap-3 bg-[var(--color-text-primary)] text-white px-6 py-3.5 rounded-full text-sm font-medium hover:bg-[var(--color-accent-hover)] transition-all duration-300"
               >
                 Let's talk
                 <ArrowUpRight
