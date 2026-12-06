@@ -32,10 +32,10 @@ const Intro = () => {
   ];
 
   const ROLES = [
-    "Full Stack Developer",
+    "Software Developer",
     "MERN Developer",
     "Problem Solver",
-    "Programming Enthusiast",
+    "Programmer",
   ];
 
   useEffect(() => {
@@ -53,9 +53,9 @@ const Intro = () => {
     >
       <div className="max-w-7xl w-full mx-auto">
         {/* Top Label */}
-        <div className="flex items-center justify-between border-b border-line pb-5 mb-12">
-          <span className="text-xs md:text-sm font-medium tracking-[0.2em] uppercase text-content-secondary">
-            Portfolio / 2026
+        <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-5 mb-12">
+          <span className="text-xs md:text-sm font-medium tracking-[0.2em] uppercase text-[var(--color-text-muted)]">
+            Portfolio / {new Date().getFullYear()}
           </span>
 
           <div className="flex items-center gap-2 text-sm text-content-secondary">
@@ -128,7 +128,7 @@ const Intro = () => {
             </div>
 
             {/* Social Links */}
-            <div className="mt-12 pt-6 border-t border-line flex flex-wrap items-center gap-6">
+            <div className="mt-12 pt-6 border-t border-[var(--color-border)] flex flex-wrap items-center gap-6">
               <span className="text-xs uppercase tracking-widest text-content-muted">
                 Find me on
               </span>
@@ -175,7 +175,7 @@ const Intro = () => {
         </div>
 
         {/* Bottom Information */}
-        <div className="mt-20 pt-6 border-t border-line flex flex-col sm:flex-row justify-between gap-3 text-xs text-content-muted uppercase tracking-widest">
+        <div className="mt-20 pt-6 border-t border-[var(--color-border)] flex flex-col sm:flex-row justify-between gap-3 text-xs text-content-muted uppercase tracking-widest">
           <span>Developer · Problem Solver · Learner</span>
           <span>Scroll to explore ↓</span>
         </div>
