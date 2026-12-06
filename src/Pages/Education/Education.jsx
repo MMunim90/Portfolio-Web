@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3 } from "lucide-react";
 
 const educationData = [
   {
-    degree: "Secondary School Certificate (SSC)",
+    degree: "Secondary School Certificate (Science)",
     shortDegree: "Secondary School Certificate",
     institution: "Vihari Pilot High School",
     location: "Bhandaria, Pirojpur",
@@ -15,7 +15,7 @@ const educationData = [
     number: "03",
   },
   {
-    degree: "Higher Secondary Certificate (HSC)",
+    degree: "Higher Secondary Certificate (Science)",
     shortDegree: "Higher Secondary Certificate",
     institution: "Aman-ullah College",
     location: "Bhandaria, Pirojpur",
