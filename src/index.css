@@ -113,3 +113,24 @@ body {
 .font-mono {
   font-family: var(--font-mono);
 }
+
+
+/* Default cursor */
+body {
+  cursor: url("/cursors/code-pointer.png") 4 2, auto;
+}
+
+/* Interactive elements */
+a,
+button,
+[role="button"],
+input[type="submit"] {
+  cursor: url("/cursors/hand-pointer.png") 8 2, pointer;
+}
+
+/* Text selection */
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
