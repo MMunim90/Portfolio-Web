@@ -12,7 +12,7 @@ const educationData = [
     status: "Completed",
     GPA: "5.00",
     current: false,
-    number: "03",
+    number: "01",
   },
   {
     degree: "Higher Secondary Certificate (Science)",
@@ -34,7 +34,7 @@ const educationData = [
     status: "Currently studying",
     GPA: "",
     current: true,
-    number: "01",
+    number: "03",
   },
 ];
 

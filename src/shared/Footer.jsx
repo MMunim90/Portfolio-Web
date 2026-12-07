@@ -1,14 +1,8 @@
-
 import React from "react";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaTwitter,
-  FaYoutube,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
 import { FaDiscord } from "react-icons/fa6";
 import { SiSololearn } from "react-icons/si";
-import { ArrowUpRight, ArrowUp, Code2 } from "lucide-react";
+import { ArrowUpRight, ArrowUp, Code2, BookOpen } from "lucide-react";
 
 const Footer = () => {
   const socials = [
@@ -53,7 +47,7 @@ const Footer = () => {
 
       <div className="relative mx-auto max-w-7xl px-6 md:px-12 lg:px-8">
         {/* Main footer */}
-        <div className="flex flex-col justify-between gap-12 py-14 md:flex-row md:items-start">
+        <div className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand */}
           <div className="max-w-sm">
             <a
@@ -75,6 +69,44 @@ const Footer = () => {
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--color-accent)]" />
               Open to opportunities
             </div>
+          </div>
+
+          {/* Featured Blog */}
+          <div className="max-w-xs">
+            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-[var(--color-text-primary)]">
+              From my desk
+            </h3>
+
+            <a
+              href="https://astro-maverick.netlify.app/blog/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative block overflow-hidden rounded-2xl border border-[var(--color-accent-border)] bg-[var(--color-accent-light)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-[0_12px_30px_rgba(13,148,136,0.12)]"
+            >
+              <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[var(--color-accent)] opacity-[0.08] blur-2xl transition-opacity duration-300 group-hover:opacity-20" />
+
+              <div className="relative">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--color-accent)] shadow-sm">
+                  <BookOpen size={20} />
+                </div>
+
+                <h4 className="text-base font-semibold text-[var(--color-text-primary)]">
+                  My Blog
+                </h4>
+
+                <p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">
+                  Thoughts, learnings, and ideas from my journey in technology.
+                </p>
+
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
+                  Explore my blog
+                  <ArrowUpRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </span>
+              </div>
+            </a>
           </div>
 
           {/* Social links */}
@@ -118,8 +150,11 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-[var(--color-border)] py-6 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-[var(--color-text-secondary)]">
-            © {currentYear} <span className="font-semibold text-[var(--color-text-primary)]">MMunim</span>.
-            All rights reserved.
+            © {currentYear}{" "}
+            <span className="font-semibold text-[var(--color-text-primary)]">
+              MMunim
+            </span>
+            . All rights reserved.
           </p>
 
           <p className="flex items-center gap-1.5 text-xs text-[var(--color-text-secondary)]">

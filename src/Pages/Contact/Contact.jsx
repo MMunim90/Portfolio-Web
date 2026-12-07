@@ -28,32 +28,47 @@ const Contact = () => {
 
     emailjs
       .sendForm(
-        "service_gnqik3t",
+        "service_wx7bn1g",
         "template_8ddilyn",
         form.current,
         "RaoYyjQ-t5KstnekQ"
       )
       .then(
-        () => {
-          setLoading(false);
-          Swal.fire({
-            icon: "success",
-            title: "Message Sent!",
-            text: "Your message has been sent successfully.",
-            confirmButtonColor: "#0D9488",
-          });
-          form.current.reset();
-        },
-        (error) => {
-          setLoading(false);
-          Swal.fire({
-            icon: "error",
-            title: "Failed to Send",
-            text: "Something went wrong. Please try again.",
-            confirmButtonColor: "#DC2626",
-          });
-          console.error(error);
-        }
+        // Success
+() => {
+  setLoading(false);
+
+  Swal.fire({
+    icon: "success",
+    title: "Message Sent!",
+    text: "Thanks for reaching out. I'll get back to you as soon as possible.",
+    confirmButtonText: "Awesome!",
+    confirmButtonColor: "var(--color-accent)",
+    customClass: {
+      popup: "swal2-popup",
+    },
+  });
+
+  form.current.reset();
+},
+
+// Error
+(error) => {
+  setLoading(false);
+
+  Swal.fire({
+    icon: "error",
+    title: "Oops! Message Not Sent",
+    text: "Something went wrong. Please try again in a moment.",
+    confirmButtonText: "Try Again",
+    confirmButtonColor: "#DC2626",
+    customClass: {
+      popup: "swal2-popup",
+    },
+  });
+
+  console.error(error);
+}
       );
   };
 

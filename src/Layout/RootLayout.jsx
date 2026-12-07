@@ -4,18 +4,23 @@ import Navbar from "../shared/Navbar";
 import Footer from "../shared/Footer";
 import ScrollToTopButton from "../shared/ScrollToTopButton";
 import SocialIcons from "../shared/SocialIcons";
+import FloatingTechBackground from "../shared/FloatingTechBackground";
 
 const RootLayout = () => {
   return (
-    <div>
-      <Navbar></Navbar>
-      <div>
-        <Outlet></Outlet>
+    <div className="relative min-h-screen">
+      <FloatingTechBackground />
+
+      <div className="relative z-10">
+        <Navbar />
+        <Outlet />
+        <Footer />
       </div>
-      <Footer></Footer>
-      <ScrollToTopButton></ScrollToTopButton>
+
+      <ScrollToTopButton />
+
       <div className="hidden lg:block">
-        <SocialIcons></SocialIcons>
+        <SocialIcons />
       </div>
     </div>
   );
