@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   ArrowUpRight,
@@ -17,7 +16,12 @@ const achievements = [
     category: "Competition",
     description:
       "🏆 Secured 5th place in the Student Life Toolkit Challenge, organized by Programming Hero Next Level! 💻 The challenge focused on building React-based solutions to everyday student problems, including money management, time management, task organization, and skill development. 🎉 On September 26, I attended an offline recognition event hosted by Next Level, where I was honored with a crest, T-shirt, notepad, and greeting card. 🙏 Grateful to the Next Level team for the recognition, support, and opportunity to showcase my skills. An amazing milestone in my development journey! 🚀",
-    image: "/achievements/achievement-1.jpg",
+    images: [
+      "/achievements/achievement-1.jpg",
+      "/achievements/achievement-11.png",
+      "/achievements/achievement-12.png",
+      "/achievements/achievement-13.png",
+    ],
     featured: true,
     link: "https://lnkd.in/p/gbwJGRTH",
   },
@@ -29,7 +33,11 @@ const achievements = [
     category: "Achievement",
     description:
       "🚀 Proud to share that Team Thor secured a place among the Top 3 teams in Programming Hero's Endgame 11! 💪 Our project, MechaLink, is designed to help users find nearby mechanics and get reliable solutions to their vehicle-related problems. 🧰🔧 This achievement represents teamwork, collaborative learning, countless hours of coding, and the dedication we put into building something meaningful. Grateful to my teammates and Programming Hero for this amazing experience and recognition! 🏆🎉",
-    image: "/achievements/achievement-2.jpg",
+    images: [
+      "/achievements/achievement-2.png",
+      "/achievements/achievement-21.jpg",
+      "/achievements/achievement-22.png",
+    ],
     featured: false,
     link: "https://lnkd.in/p/geKCigZb",
   },
@@ -41,7 +49,10 @@ const achievements = [
     category: "Competition",
     description:
       "🎓 Honored to receive an Appreciation Certificate for successfully completing the program 'Fundamentals of Research in Building Cutting-Edge Engineering Projects & Career Perspective' in December 2024. 🏗️🚀 This experience strengthened my understanding of research fundamentals, engineering innovation, and future career opportunities. Grateful for the opportunity to learn, explore, and grow! 🌱",
-    image: "/achievements/achievement-3.jpg",
+    images: [
+      "/achievements/achievement-3.png",
+      "/achievements/achievement-31.jpg",
+    ],
     featured: false,
     link: "https://lnkd.in/p/ggUGJARN",
   },
@@ -53,7 +64,10 @@ const achievements = [
     category: "Competition",
     description:
       "🥈 Honored and excited to have secured 2nd place in the AI Explorers Challenge 2025, organized by Phitron AI/ML! 🤖🚀 It was an incredible learning experience that allowed me to explore the world of Artificial Intelligence and Machine Learning while challenging my skills. Grateful for this achievement and motivated to keep learning, improving, and reaching new milestones! 🌱✨",
-    image: "/achievements/achievement-4.jpg",
+    images: [
+      "/achievements/achievement-4.png",
+      "/achievements/achievement-41.png",
+    ],
     featured: false,
     link: "https://lnkd.in/p/gZi6veWS",
   },
@@ -64,7 +78,6 @@ const AchievementCard = ({ achievement, index }) => {
     <article className="group relative">
       {/* Card content */}
       <div className="relative h-full overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-white p-5 transition-all duration-500 hover:-translate-y-2 hover:border-[var(--color-accent-border)] hover:shadow-[0_20px_55px_rgba(13,148,136,0.10)] md:p-7">
-
         {/* Top information */}
         <div className="mb-6 flex items-center justify-between">
           <span className="font-mono text-5xl font-bold tracking-tighter text-[var(--color-accent)] opacity-20 transition-all duration-500 group-hover:opacity-100">
@@ -83,23 +96,30 @@ const AchievementCard = ({ achievement, index }) => {
           <div className="absolute -inset-2 rotate-2 rounded-2xl border border-[var(--color-accent-border)] bg-[var(--color-accent-light)] transition-transform duration-500 group-hover:rotate-0" />
 
           <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] shadow-sm transition-transform duration-500 group-hover:-rotate-1">
-            <img
-              src={achievement.image}
-              alt={achievement.title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
+            {/* DaisyUI Hover Gallery */}
+            <figure className="hover-gallery h-full w-full max-w-[520px]">
+              {achievement.images?.slice(0, 10).map((image, imageIndex) => (
+                <img
+                  key={imageIndex}
+                  src={image}
+                  alt={`${achievement.title} - Image ${imageIndex + 1}`}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              ))}
+            </figure>
 
             {/* Image overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-60" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-60" />
 
+            {/* External link */}
             {achievement.link && (
               <a
                 href={achievement.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View ${achievement.title}`}
-                className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--color-accent)] shadow-lg transition-all duration-300 hover:scale-110"
+                className="absolute bottom-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--color-accent)] shadow-lg transition-all duration-300 hover:scale-110"
               >
                 <ArrowUpRight size={19} />
               </a>
@@ -153,7 +173,6 @@ const Achievements = () => {
       <div className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-teal-300 opacity-[0.06] blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* Section heading */}
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -167,8 +186,8 @@ const Achievements = () => {
             </h2>
 
             <p className="mt-4 max-w-xl text-base leading-7 text-[var(--color-text-secondary)]">
-              Every milestone tells a story of consistency, learning, and growth.
-              Here are some moments worth remembering.
+              Every milestone tells a story of consistency, learning, and
+              growth. Here are some moments worth remembering.
             </p>
           </div>
 
@@ -195,9 +214,7 @@ const Achievements = () => {
         </div>
 
         {/* Closing note */}
-        <div className="mt-16 flex flex-col items-center justify-center gap-3 border-t border-[var(--color-border)] pt-8 text-center sm:flex-row">
-          
-        </div>
+        <div className="mt-16 flex flex-col items-center justify-center gap-3 border-t border-[var(--color-border)] pt-8 text-center sm:flex-row"></div>
       </div>
     </section>
   );

@@ -81,30 +81,46 @@ const Footer = () => {
               href="https://astro-maverick.netlify.app/blog/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative block overflow-hidden rounded-2xl border border-[var(--color-accent-border)] bg-[var(--color-accent-light)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-[0_12px_30px_rgba(13,148,136,0.12)]"
+              aria-label="Visit my blog"
+              className="group block cursor-pointer"
             >
-              <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[var(--color-accent)] opacity-[0.08] blur-2xl transition-opacity duration-300 group-hover:opacity-20" />
+              <div className="hover-3d">
+                <div className="relative overflow-hidden rounded-2xl border border-[var(--color-accent-border)] bg-[var(--color-accent-light)] p-5 transition-all duration-300 group-hover:border-[var(--color-accent)] group-hover:shadow-[0_12px_30px_rgba(13,148,136,0.12)]">
+                  <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[var(--color-accent)] opacity-[0.08] blur-2xl transition-opacity duration-300 group-hover:opacity-20" />
 
-              <div className="relative">
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--color-accent)] shadow-sm">
-                  <BookOpen size={20} />
+                  <div className="relative">
+                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--color-accent)] shadow-sm">
+                      <BookOpen size={20} />
+                    </div>
+
+                    <h4 className="text-base font-semibold text-[var(--color-text-primary)]">
+                      My Blog
+                    </h4>
+
+                    <p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">
+                      Thoughts, learnings, and ideas from my journey in
+                      technology.
+                    </p>
+
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
+                      Explore my blog
+                      <ArrowUpRight
+                        size={16}
+                        className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                      />
+                    </span>
+                  </div>
                 </div>
 
-                <h4 className="text-base font-semibold text-[var(--color-text-primary)]">
-                  My Blog
-                </h4>
-
-                <p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">
-                  Thoughts, learnings, and ideas from my journey in technology.
-                </p>
-
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)]">
-                  Explore my blog
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </span>
+                {/* DaisyUI 3D effect elements */}
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
               </div>
             </a>
           </div>
