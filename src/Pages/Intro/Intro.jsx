@@ -119,9 +119,8 @@ const Intro = () => {
               </a>
 
               <a
-                href="https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://drive.google.com/uc?export=download&id=1b-O5iPcM5sXBTTHfhzrJAP30RDfroF5o"
+                download="Munim-Resume.pdf"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-line text-sm font-medium text-content-secondary hover:border-accent hover:text-accent transition-all"
               >
                 <Download size={16} />
@@ -129,7 +128,7 @@ const Intro = () => {
               </a>
 
               <a
-                href="https://drive.google.com/file/d/1lUTCNzZmZODqheKgVDZQUQzU4iAYQ7D1/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1Xm-LLC0Xy_9LNpg3QYIea4PAkc--ZO2e/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-medium text-content-secondary hover:text-accent transition-colors"

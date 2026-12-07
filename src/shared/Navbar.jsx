@@ -6,18 +6,18 @@ import logo from "../assets/logo.png";
 
 const Navbar = () => {
   const navItems = [
-  { name: "Home", to: "home" },
-  { name: "About", to: "about" },
-  { name: "Skills", to: "skills" },
-  { name: "Education", to: "education" },
-  { name: "Projects", to: "projects" },
-  { name: "Courses", to: "courses" },
-  { name: "Achievements", to: "achievements" },
-  { name: "Contact", to: "contact" },
-];
+    { name: "Home", to: "home" },
+    { name: "About", to: "about" },
+    { name: "Skills", to: "skills" },
+    { name: "Education", to: "education" },
+    { name: "Projects", to: "projects" },
+    { name: "Courses", to: "courses" },
+    { name: "Achievements", to: "achievements" },
+    { name: "Contact", to: "contact" },
+  ];
 
   const resumeLink =
-    "https://drive.google.com/file/d/1GHIXV_J-0n1BrjWDZXMG5EQFyFKMS1JG/view?usp=drive_link";
+  "https://drive.google.com/uc?export=download&id=1b-O5iPcM5sXBTTHfhzrJAP30RDfroF5o";
 
   return (
     <header className="sticky top-0 z-50 bg-primary backdrop-blur-xl">
