@@ -10,8 +10,8 @@ const Navbar = () => {
     { name: "About", to: "about" },
     { name: "Skills", to: "skills" },
     { name: "Education", to: "education" },
-    { name: "Projects", to: "projects" },
     { name: "Courses", to: "courses" },
+    { name: "Projects", to: "projects" },
     { name: "Achievements", to: "achievements" },
     { name: "Contact", to: "contact" },
   ];

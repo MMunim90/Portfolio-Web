@@ -32,16 +32,16 @@ const Home = () => {
       <Fade direction="down" keyframes={slightFadeDown}>
         <Skills></Skills>
       </Fade>
-      <Fade direction="down" keyframes={slightFadeDown}>
+      <Fade className="mt-20 lg:mt-0" direction="down" keyframes={slightFadeDown}>
         <Education></Education>
+      </Fade>
+      <Fade className="mt-60 lg:mt-0" direction="down" keyframes={slightFadeDown}>
+        <CoursesSection></CoursesSection>
       </Fade>
       <Fade direction="down" keyframes={slightFadeDown}>
         <Projects></Projects>
       </Fade>
-      <Fade direction="down" keyframes={slightFadeDown}>
-        <CoursesSection></CoursesSection>
-      </Fade>
-      <Fade direction="down" keyframes={slightFadeDown}>
+      <Fade className="mt-80 lg:mt-0" direction="down" keyframes={slightFadeDown}>
         <Achievements></Achievements>
       </Fade>
       <Fade direction="down" keyframes={slightFadeDown}>
