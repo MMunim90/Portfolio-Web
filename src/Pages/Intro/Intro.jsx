@@ -2,12 +2,13 @@ import React, { useEffect, useState } from "react";
 import { FaGithub, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
 import { FaDiscord } from "react-icons/fa6";
 import { SiSololearn } from "react-icons/si";
-import { ArrowUpRight, MapPin, Download } from "lucide-react";
+import { ArrowUpRight, MapPin, Download, Clock3 } from "lucide-react";
 import TextTransition, { presets } from "react-text-transition";
 import profilePic from "../../assets/munim.jpg";
 
 const Intro = () => {
   const [index, setIndex] = useState(0);
+  const [currentTime, setCurrentTime] = useState("");
 
   const socials = [
     {
@@ -43,7 +44,7 @@ const Intro = () => {
   ];
 
   const ROLES = [
-    "Software Developer",
+    "Software Dev.",
     "MERN Developer",
     "Problem Solver",
     "Programmer",
@@ -53,6 +54,24 @@ const Intro = () => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % ROLES.length);
     }, 2500);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const updateTime = () => {
+      setCurrentTime(
+        new Intl.DateTimeFormat("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        }).format(new Date()),
+      );
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
 
     return () => clearInterval(interval);
   }, []);
@@ -160,10 +179,27 @@ const Intro = () => {
           </div>
 
           {/* Right Content: Portrait */}
+
           <div className="lg:col-span-4 order-1 lg:order-2 flex justify-center lg:justify-end">
             <div className="relative w-64 h-80 sm:w-72 sm:h-96 lg:w-full lg:max-w-[340px]">
+              {/* Background Frame */}
               <div className="absolute inset-0 translate-x-4 translate-y-4 border border-line rounded-2xl"></div>
 
+              {/* Transparent Live Clock */}
+              <div className="absolute -top-5 -left-5 z-20 flex items-center gap-2.5 rounded-xl border border-white/30 bg-white/50 backdrop-blur-md px-4 py-3 shadow-sm">
+                <Clock3 size={17} className="text-accent" />
+
+                <div>
+                  <p className="text-[9px] uppercase tracking-[0.2em] text-content-muted">
+                    Local time
+                  </p>
+                  <p className="text-sm font-semibold tracking-wider text-content-primary tabular-nums">
+                    {currentTime}
+                  </p>
+                </div>
+              </div>
+
+              {/* Profile Image */}
               <div className="relative w-full h-full overflow-hidden rounded-2xl bg-surface-muted">
                 <img
                   src={profilePic}
@@ -172,7 +208,8 @@ const Intro = () => {
                 />
               </div>
 
-              <div className="absolute -bottom-5 -left-5 bg-primary border border-line rounded-xl px-4 py-3 shadow-sm">
+              {/* Currently Learning Badge */}
+              <div className="absolute -bottom-5 -left-5 z-20 bg-primary border border-line rounded-xl px-4 py-3 shadow-sm">
                 <p className="text-xs text-content-muted uppercase tracking-wider">
                   Currently
                 </p>
@@ -187,7 +224,11 @@ const Intro = () => {
         {/* Bottom Information */}
         <div className="mt-20 pt-6 border-t border-[var(--color-border)] flex flex-col sm:flex-row justify-between gap-3 text-xs text-content-muted uppercase tracking-widest">
           <span>Developer · Problem Solver · Learner</span>
-          <span>Scroll to explore ↓</span>
+
+          <span className="flex items-center gap-2">
+            Scroll to explore
+            <span className="inline-block animate-bounce text-base">↓</span>
+          </span>
         </div>
       </div>
     </section>

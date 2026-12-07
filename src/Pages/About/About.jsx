@@ -24,7 +24,7 @@ const About = () => {
           </div>
 
           <p className="text-sm text-[var(--color-text-muted)] uppercase tracking-widest">
-            A little introduction · 2026
+            A little introduction · {new Date().getFullYear()}
           </p>
         </div>
 

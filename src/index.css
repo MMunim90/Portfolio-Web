@@ -181,7 +181,7 @@ textarea,
   }
 
   50% {
-    opacity: 0.07;
+    opacity: 0.06;
     transform: translateY(-12px) rotate(12deg);
   }
 }
@@ -259,3 +259,11 @@ textarea,
   backdrop-filter: blur(5px);
 }
 
+@keyframes arrowMove {
+  0%, 100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
