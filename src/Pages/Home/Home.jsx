@@ -8,6 +8,7 @@ import Projects from "../Project/Projects";
 import { keyframes } from "@emotion/react";
 import { Fade } from "react-awesome-reveal";
 import CoursesSection from "../Course/CoursesSection";
+import Achievements from "../Achievements/Achievements";
 
 const Home = () => {
   const slightFadeDown = keyframes`
@@ -39,6 +40,9 @@ const Home = () => {
       </Fade>
       <Fade direction="down" keyframes={slightFadeDown}>
         <CoursesSection></CoursesSection>
+      </Fade>
+      <Fade direction="down" keyframes={slightFadeDown}>
+        <Achievements></Achievements>
       </Fade>
       <Fade direction="down" keyframes={slightFadeDown}>
         <Contact></Contact>
