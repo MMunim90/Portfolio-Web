@@ -1,4 +1,3 @@
-
 import React from "react";
 import vscodelogo from "../../assets/vscode.png";
 
@@ -86,7 +85,6 @@ const Skills = () => {
       className="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] py-24 px-6 md:px-12 lg:px-24"
     >
       <div className="max-w-7xl mx-auto">
-
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
@@ -100,14 +98,13 @@ const Skills = () => {
           </div>
 
           <p className="max-w-sm text-sm md:text-base leading-relaxed text-[var(--color-text-secondary)]">
-            Technologies and tools I use to build applications, solve
-            problems, and bring ideas to life.
+            Technologies and tools I use to build applications, solve problems,
+            and bring ideas to life.
           </p>
         </div>
 
         {/* Bento Skills Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
           {skills.map((category) => (
             <div
               key={category.id}
@@ -148,25 +145,29 @@ const Skills = () => {
                 {category.items.map((skill) => (
                   <div
                     key={skill.name}
-                    className="group/skill flex min-h-[108px] flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-primary)] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent-border)] hover:bg-[var(--color-accent-light)] hover:shadow-[var(--shadow-soft)]"
+                    className="skill-card-3d transition-transform duration-300 hover:-translate-y-2"
                   >
-                    <div
-                      className={`text-3xl transition-transform duration-300 group-hover/skill:scale-110 ${skill.color}`}
-                    >
-                      {skill.name === "VS Code" ? (
-                        <img
-                          src={vscodelogo}
-                          alt="VS Code"
-                          className="h-8 w-8 object-contain"
-                        />
-                      ) : (
-                        skill.icon
-                      )}
-                    </div>
+                    <div className="skill-card-3d__inner group/skill relative flex min-h-[108px] flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-accent-light)] p-4 transition-all duration-300 hover:border-[var(--color-accent)]">
+                      {/* Skill Icon */}
+                      <div
+                        className={`skill-card-3d__content text-3xl transition-transform duration-300 group-hover/skill:scale-110 ${skill.color}`}
+                      >
+                        {skill.name === "VS Code" ? (
+                          <img
+                            src={vscodelogo}
+                            alt="VS Code"
+                            className="h-8 w-8 object-contain"
+                          />
+                        ) : (
+                          skill.icon
+                        )}
+                      </div>
 
-                    <span className="text-xs font-semibold text-[var(--color-text-secondary)] transition-colors group-hover/skill:text-[var(--color-accent)]">
-                      {skill.name}
-                    </span>
+                      {/* Skill Name */}
+                      <span className="skill-card-3d__content text-xs font-semibold text-[var(--color-text-secondary)] transition-colors group-hover/skill:text-[var(--color-accent)]">
+                        {skill.name}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>

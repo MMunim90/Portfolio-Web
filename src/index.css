@@ -267,3 +267,30 @@ textarea,
     transform: translateY(4px);
   }
 }
+
+/* =================================
+   Always Visible 3D Skill Cards
+================================= */
+
+.skill-card-3d {
+  perspective: 900px;
+}
+
+.skill-card-3d__inner {
+  position: relative;
+  transform: rotateX(5deg) rotateY(-4deg) translateY(-2px);
+  transform-style: preserve-3d;
+
+ box-shadow:
+  6px 8px 0 color-mix(in srgb, var(--color-accent) 45%, white),
+  0 18px 30px color-mix(in srgb, var(--color-accent) 20%, transparent);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Give icons and text some depth */
+.skill-card-3d__content {
+  transform: translateZ(16px);
+}
