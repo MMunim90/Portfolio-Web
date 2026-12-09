@@ -1,5 +1,7 @@
 import React, { useMemo } from "react";
 
+import { BsOpenai } from "react-icons/bs";
+
 import {
   FaReact,
   FaNodeJs,
@@ -28,7 +30,6 @@ import {
   SiVite,
   SiPhp,
   SiRedux,
-  SiOpenai,
   SiAnthropic,
   SiGitlab,
   SiFigma,
@@ -82,7 +83,7 @@ const technologies = [
 
   // Programming & AI
   { icon: SiCplusplus, name: "C++", size: 42 },
-  { icon: SiOpenai, name: "OpenAI", size: 42 },
+  { icon: BsOpenai, name: "ChatGPT", size: 42 },
   { icon: SiAnthropic, name: "Anthropic", size: 38 },
   { icon: SiTensorflow, name: "TensorFlow", size: 40 },
   { icon: SiPytorch, name: "PyTorch", size: 40 },

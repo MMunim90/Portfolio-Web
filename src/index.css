@@ -268,29 +268,202 @@ textarea,
   }
 }
 
-/* =================================
-   Always Visible 3D Skill Cards
-================================= */
 
-.skill-card-3d {
-  perspective: 900px;
+/* Mechanical Keyboard */
+.keyboard-shell {
+  --key-bg: #ffffff;
+  --key-border: #d1d5db;
+  --key-shadow: #b8c0c9;
+
+  width: 100%;
+  padding: 24px;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #f8fafc, #e9eef2);
+  box-shadow:
+    0 10px 0 #d1d5db,
+    0 18px 35px rgba(0, 0, 0, 0.08);
 }
 
-.skill-card-3d__inner {
+.keyboard-topbar,
+.keyboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #737373;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.keyboard-topbar {
+  margin-bottom: 25px;
+}
+
+.keyboard-footer {
+  margin-top: 25px;
+  padding-top: 16px;
+  border-top: 1px solid #d1d5db;
+}
+
+.keyboard-brand {
+  color: var(--color-accent);
+}
+
+.keyboard-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+.keyboard-status {
+  color: var(--color-accent);
+}
+
+.keyboard-layout {
+  min-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.keyboard-row {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 9px;
+}
+
+/* Individual keycaps */
+.keyboard-key {
   position: relative;
-  transform: rotateX(5deg) rotateY(-4deg) translateY(-2px);
-  transform-style: preserve-3d;
-
- box-shadow:
-  6px 8px 0 color-mix(in srgb, var(--color-accent) 45%, white),
-  0 18px 30px color-mix(in srgb, var(--color-accent) 20%, transparent);
-
+  min-width: 0;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--key-border);
+  border-radius: 10px;
+  background: var(--key-bg);
+  box-shadow:
+    0 5px 0 var(--key-shadow),
+    0 7px 10px rgba(0, 0, 0, 0.07);
+  transform: translateY(0);
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
-/* Give icons and text some depth */
-.skill-card-3d__content {
-  transform: translateZ(16px);
+/* Technology keys */
+.keyboard-skill {
+  cursor: pointer;
+}
+
+.keyboard-skill:hover {
+  z-index: 2;
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+  transform: translateY(-5px);
+  box-shadow:
+    0 9px 0 color-mix(in srgb, var(--color-accent) 55%, white),
+    0 13px 18px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+.key-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  transition: transform 0.2s ease;
+}
+
+.keyboard-skill:hover .key-icon {
+  transform: translateY(-2px) scale(1.12);
+}
+
+.key-label {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0 3px;
+  color: #525252;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.key-number {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  color: #a3a3a3;
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+/* Functional keyboard keys */
+.keyboard-special {
+  min-height: 92px;
+  padding: 8px;
+  background: #e5e7eb;
+  border-color: #cbd5e1;
+  box-shadow:
+    0 5px 0 #aeb7c2,
+    0 7px 10px rgba(0, 0, 0, 0.06);
+}
+
+.special-label {
+  color: #525a65;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.keyboard-special:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-light);
+}
+
+.keyboard-special:hover .special-label {
+  color: var(--color-accent);
+}
+
+/* Spacebar */
+.keyboard-special[style*="span 6"] {
+  background: #dce2e8;
+}
+
+/* Small screens */
+@media (max-width: 640px) {
+  .keyboard-shell {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .keyboard-topbar,
+  .keyboard-footer {
+    font-size: 8px;
+  }
+
+  .keyboard-layout {
+    min-width: 780px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keyboard-key,
+  .key-icon {
+    transition: none;
+  }
 }
