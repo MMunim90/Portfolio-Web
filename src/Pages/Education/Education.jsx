@@ -256,10 +256,10 @@ const Education = () => {
             </p>
 
             <a
-              href="#skills"
+              href="#achievements"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors group"
             >
-              Explore my skills
+              My achievements
               <ArrowUpRight
                 size={17}
                 className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
