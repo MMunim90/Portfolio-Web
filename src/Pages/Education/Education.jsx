@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FaGraduationCap, FaMapMarkerAlt } from "react-icons/fa";
 import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3 } from "lucide-react";
+import { Link } from "react-router";
 
 const educationData = [
   {
@@ -255,16 +256,16 @@ const Education = () => {
               Learning is a lifelong journey
             </p>
 
-            <a
-              href="#achievements"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors group"
+            <Link
+              to="/projects/education-timeline"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
             >
-              My achievements
+              My education timeline
               <ArrowUpRight
                 size={17}
-                className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
               />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
