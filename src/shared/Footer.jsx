@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
 import { FaDiscord } from "react-icons/fa6";
 import { SiSololearn } from "react-icons/si";
 import { ArrowUpRight, ArrowUp, Code2, BookOpen } from "lucide-react";
+import logo from "../assets/logo.png";
 
 const Footer = () => {
   const socials = [
@@ -54,9 +55,7 @@ const Footer = () => {
               href="#home"
               className="group inline-flex items-center gap-2 text-2xl font-bold tracking-tight text-[var(--color-text-primary)]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-accent)] text-white transition duration-300 group-hover:rotate-6">
-                <Code2 size={20} />
-              </span>
+              <img src={logo} alt="MMunim" className="w-9 h-9 object-contain" />
               munim<span className="text-[var(--color-accent)]">.</span>
             </a>
 

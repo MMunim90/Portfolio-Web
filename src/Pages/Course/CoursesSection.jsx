@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   ArrowUpRight,
@@ -100,7 +99,6 @@ export default function CoursesSection() {
       className="relative overflow-hidden bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] py-24 px-6 md:px-12 lg:px-24"
     >
       <div className="max-w-7xl mx-auto">
-
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
@@ -114,16 +112,14 @@ export default function CoursesSection() {
             <h2 className="text-5xl md:text-6xl font-bold tracking-tight">
               Courses &
               <br />
-              <span className="text-[var(--color-accent)]">
-                Certificates.
-              </span>
+              <span className="text-[var(--color-accent)]">Certificates.</span>
             </h2>
           </div>
 
           <div className="max-w-sm">
             <p className="text-sm md:text-base leading-relaxed text-[var(--color-text-secondary)]">
-              A record of the skills I've explored, concepts I've mastered,
-              and knowledge I've gained throughout my development journey.
+              A record of the skills I've explored, concepts I've mastered, and
+              knowledge I've gained throughout my development journey.
             </p>
 
             <div className="mt-6 flex items-center gap-3">
@@ -137,11 +133,9 @@ export default function CoursesSection() {
 
         {/* Main Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-
           {/* Featured Certificate */}
           <div className="lg:col-span-7">
             <div className="relative">
-
               {/* Preview Frame */}
               <div className="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3 md:p-5 shadow-[var(--shadow-soft)]">
                 <div className="flex items-center justify-between px-1 pb-4">
@@ -167,10 +161,7 @@ export default function CoursesSection() {
 
                   <div className="absolute top-4 right-4">
                     <span className="flex items-center gap-2 rounded-full bg-white/95 backdrop-blur border border-[var(--color-border)] px-3 py-2 text-xs font-medium shadow-sm">
-                      <Award
-                        size={14}
-                        className="text-[var(--color-accent)]"
-                      />
+                      <Award size={14} className="text-[var(--color-accent)]" />
                       Achievement
                     </span>
                   </div>
@@ -194,7 +185,10 @@ export default function CoursesSection() {
             </div>
 
             {/* Selected Information */}
-            <div className="mt-10 transition-all duration-500" key={selected.id}>
+            <div
+              className="mt-10 transition-all duration-500"
+              key={selected.id}
+            >
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-8 h-px bg-[var(--color-accent)]" />
                 <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--color-accent)]">
@@ -216,10 +210,7 @@ export default function CoursesSection() {
 
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <span className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-                  <Clock3
-                    size={17}
-                    className="text-[var(--color-accent)]"
-                  />
+                  <Clock3 size={17} className="text-[var(--color-accent)]" />
                   {selected.duration}
                 </span>
 
@@ -307,10 +298,7 @@ export default function CoursesSection() {
             </div>
 
             <div className="mt-6 flex items-center gap-3 text-xs text-[var(--color-text-muted)]">
-              <GraduationCap
-                size={18}
-                className="text-[var(--color-accent)]"
-              />
+              <GraduationCap size={18} className="text-[var(--color-accent)]" />
               Continuous learning, one milestone at a time.
             </div>
           </div>
@@ -322,11 +310,19 @@ export default function CoursesSection() {
             Consistency beats motivation
           </p>
 
-          <p className="text-sm text-[var(--color-text-secondary)]">
-            Always learning. Always growing.
-          </p>
+          <a
+            href="https://drive.google.com/drive/folders/1xq-PYNrbdIhoWDR639nDkdxrNQb4y8QY?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-hover)]"
+          >
+            All certificates
+            <ArrowUpRight
+              size={17}
+              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </a>
         </div>
-
       </div>
     </section>
   );

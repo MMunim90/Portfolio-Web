@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
   BrainCircuit,
   CalendarDays,
-  Baby, 
+  Baby,
   NotebookPen,
 } from "lucide-react";
 import { Link } from "react-router";
@@ -24,8 +24,7 @@ const education = [
     institution: "67 No. Bhandaria Model Primary School",
     location: "Bangladesh",
     result: "GPA 5.00",
-    description:
-      "Completed my primary education with an good academic result.",
+    description: "Completed my primary education with an good academic result.",
     icon: Baby,
     status: "completed",
     category: "PEC",
@@ -39,8 +38,7 @@ const education = [
     institution: "Vihari Pilot High School",
     location: "Bangladesh",
     result: "GPA 5.00",
-    description:
-      "Completed my junior secondary education with a perfect GPA.",
+    description: "Completed my junior secondary education with a perfect GPA.",
     icon: NotebookPen,
     status: "completed",
     category: "JSC",
@@ -91,14 +89,15 @@ const education = [
     category: "BSc",
     details: [
       "Department of Computer Science and Engineering",
-      "Batch: 64/A",
-      "Student ID: WUB0323643802",
+      "Estimated Passing Year: 2027",
+      "Current CGPA: 3.22",
+      "Batch Ranking: 4th Position",
     ],
     focus: {
       title: "Academic Focus",
-      course: "Artificial Intelligence & Neural Network",
+      course: "Integrating AI & ML into Software Engineering",
       description:
-        "Exploring artificial intelligence concepts and neural network fundamentals as part of my academic journey.",
+        "Exploring how Artificial Intelligence and Machine Learning can be integrated into software engineering to build intelligent applications, automate development processes, and solve real-world problems.",
     },
   },
 ];
