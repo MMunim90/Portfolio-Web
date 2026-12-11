@@ -5,10 +5,12 @@ import Footer from "../shared/Footer";
 import ScrollToTopButton from "../shared/ScrollToTopButton";
 import SocialIcons from "../shared/SocialIcons";
 import FloatingTechBackground from "../shared/FloatingTechBackground";
+import Preloader from "../shared/Preloader";
 
 const RootLayout = () => {
   return (
     <div className="relative min-h-screen">
+      <Preloader />
       <FloatingTechBackground />
 
       <div className="relative z-10">

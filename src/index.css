@@ -467,3 +467,26 @@ textarea,
     transition: none;
   }
 }
+
+
+/* Preloader entrance and exit */
+.preloader-overlay {
+  transform: translateY(0);
+  transition: transform 800ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.preloader-overlay.preloader-exit {
+  transform: translateY(100%);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .preloader-overlay {
+    transition-duration: 5s;
+  }
+
+  .preloader-overlay .animate-spin {
+    animation: none;
+  }
+}
