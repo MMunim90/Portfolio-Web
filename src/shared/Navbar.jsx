@@ -12,6 +12,7 @@ const Navbar = () => {
     { name: "Education", to: "education" },
     { name: "Courses", to: "courses" },
     { name: "Projects", to: "projects" },
+    { name: "CP", to: "competitive-programming" },
     { name: "Achievements", to: "achievements" },
     { name: "Contact", to: "contact" },
   ];

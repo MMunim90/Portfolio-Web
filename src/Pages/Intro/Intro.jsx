@@ -44,7 +44,7 @@ const Intro = () => {
   ];
 
   const ROLES = [
-    "Software Dev.",
+    "Software Developer",
     "MERN Developer",
     "Problem Solver",
     "Programmer",
@@ -102,10 +102,12 @@ const Intro = () => {
               HELLO, I'M
             </p>
 
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[100px] font-bold leading-[0.95] tracking-[-0.06em]">
-              SHAHAN
+            <h1 className="name-scanner text-5xl sm:text-6xl md:text-7xl lg:text-[100px] font-bold leading-[0.95] tracking-[-0.06em]">
+              <span>SHAHAN</span>
               <br />
-              AL MUNIM<span className="text-accent">.</span>
+              <span>
+                AL MUNIM<span className="text-accent">.</span>
+              </span>
             </h1>
 
             <div className="mt-8 flex flex-wrap items-center gap-2 text-xl md:text-2xl font-medium text-content-secondary">

@@ -490,3 +490,45 @@ textarea,
     animation: none;
   }
 }
+
+
+/* name effect */
+
+.name-scanner {
+  background: linear-gradient(
+    110deg,
+    var(--color-text-primary) 0%,
+    var(--color-text-primary) 40%,
+    var(--color-accent) 50%,
+    var(--color-text-primary) 60%,
+    var(--color-text-primary) 100%
+  );
+
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: nameScan 15s linear infinite;
+}
+
+.name-scanner .text-accent {
+  -webkit-text-fill-color: var(--color-accent);
+}
+
+@keyframes nameScan {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-scanner {
+    animation: none;
+  }
+}
