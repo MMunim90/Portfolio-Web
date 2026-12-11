@@ -13,13 +13,17 @@ import {
   SiLeetcode,
   SiCodechef,
   SiHackerrank,
-  SiHackerearth,
   SiGeeksforgeeks,
   SiStackoverflow,
   SiKaggle,
 } from "react-icons/si";
 
 import "./CompetitiveProgramming.css";
+import vjudge from "../../assets/vjudge.jpg";
+import slideshare from "../../assets/slideshare.png";
+import dimik from "../../assets/dimik.png";
+import beecrowd from "../../assets/beecrowd.png";
+import atcoder from "../../assets/atcoder.png";
 
 const judges = [
   {
@@ -28,8 +32,8 @@ const judges = [
     category: "Competitive Programming",
     icon: SiCodeforces,
     logo: null,
-    solved: null,
-    profile: "",
+    solved: 164,
+    profile: "https://codeforces.com/profile/mmunim",
     color: "#1F8ACB",
   },
   {
@@ -38,8 +42,8 @@ const judges = [
     category: "Interview Preparation",
     icon: SiLeetcode,
     logo: null,
-    solved: null,
-    profile: "",
+    solved: 24,
+    profile: "https://leetcode.com/u/_mmunim_/",
     color: "#FFA116",
   },
   {
@@ -48,8 +52,8 @@ const judges = [
     category: "Competitive Programming",
     icon: SiCodechef,
     logo: null,
-    solved: null,
-    profile: "",
+    solved: 182,
+    profile: "https://www.codechef.com/users/mrpoker",
     color: "#8B6F47",
   },
   {
@@ -57,9 +61,9 @@ const judges = [
     short: "AC",
     category: "Programming Contests",
     icon: null,
-    logo: null,
+    logo: atcoder,
     solved: null,
-    profile: "",
+    profile: "https://atcoder.jp/users/MMunim",
     color: "#222222",
   },
   {
@@ -69,7 +73,7 @@ const judges = [
     icon: SiHackerrank,
     logo: null,
     solved: null,
-    profile: "",
+    profile: "https://www.hackerrank.com/profile/MMunim",
     color: "#00A35C",
   },
   {
@@ -77,9 +81,9 @@ const judges = [
     short: "DOJ",
     category: "Bangladeshi Online Judge",
     icon: null,
-    logo: null,
-    solved: null,
-    profile: "",
+    logo: dimik,
+    solved: 41,
+    profile: "https://dimikoj.com/profile/yoqn",
     color: "#0D9488",
   },
   {
@@ -89,17 +93,17 @@ const judges = [
     icon: SiGeeksforgeeks,
     logo: null,
     solved: null,
-    profile: "",
+    profile: "https://www.geeksforgeeks.org/profile/mmunim",
     color: "#2F8D46",
   },
   {
     name: "VJudge",
     short: "vj",
     category: "Coding Challenges",
-    icon: "",
-    logo: null,
-    solved: null,
-    profile: "",
+    icon: null,
+    logo: vjudge,
+    solved: 25,
+    profile: "https://vjudge.net/user/MMunim",
     color: "#4285F4",
   },
   {
@@ -107,9 +111,9 @@ const judges = [
     short: "BC",
     category: "Programming Problems",
     icon: null,
-    logo: null,
-    solved: null,
-    profile: "",
+    logo: beecrowd,
+    solved: 147,
+    profile: "https://judge.beecrowd.com/en/profile/1013768",
     color: "#4A90E2",
   },
   {
@@ -118,8 +122,8 @@ const judges = [
     category: "Algorithmic Problem Set",
     icon: null,
     logo: null,
-    solved: null,
-    profile: "",
+    solved: 3,
+    profile: "https://cses.fi/user/421329",
     color: "#3478A8",
   },
   {
@@ -129,7 +133,7 @@ const judges = [
     icon: SiKaggle,
     logo: null,
     solved: null,
-    profile: "",
+    profile: "https://www.kaggle.com/munim9",
     color: "#20BEFF",
   },
   {
@@ -139,7 +143,7 @@ const judges = [
     icon: SiStackoverflow,
     logo: null,
     solved: null,
-    profile: "",
+    profile: "https://stackoverflow.com/users/29070864/munim",
     color: "#F48024",
   },
   {
@@ -147,9 +151,9 @@ const judges = [
   short: "SS",
   category: "Presentation & Knowledge Sharing",
   icon: null,
-  logo: null,
+  logo: slideshare,
   solved: null,
-  profile: "",
+  profile: "https://www.slideshare.net/0323643802",
   color: "#0086FF",
 },
 ];
@@ -167,7 +171,7 @@ const CompetitiveProgramming = () => {
       id="competitive-programming"
       className="cp-section section-padding"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-2">
         {/* Section heading */}
         <div className="mb-12 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end">
           <div>
