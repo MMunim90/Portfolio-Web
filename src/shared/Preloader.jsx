@@ -15,7 +15,7 @@ const Preloader = () => {
 
     const startLoading = () => {
       const startTime = Date.now();
-      const minimumDuration = 2500;
+      const minimumDuration = 2000;
 
       progressInterval = setInterval(() => {
         const elapsed = Date.now() - startTime;

@@ -23,7 +23,7 @@ import vjudge from "../../assets/vjudge.jpg";
 import slideshare from "../../assets/slideshare.png";
 import dimik from "../../assets/dimik.png";
 import beecrowd from "../../assets/beecrowd.png";
-import atcoder from "../../assets/atcoder.png";
+// import atcoder from "../../assets/atcoder.png";
 
 const judges = [
   {
@@ -35,6 +35,7 @@ const judges = [
     solved: 164,
     profile: "https://codeforces.com/profile/mmunim",
     color: "#1F8ACB",
+    type: "judge",
   },
   {
     name: "LeetCode",
@@ -45,6 +46,7 @@ const judges = [
     solved: 24,
     profile: "https://leetcode.com/u/_mmunim_/",
     color: "#FFA116",
+    type: "judge",
   },
   {
     name: "CodeChef",
@@ -55,17 +57,19 @@ const judges = [
     solved: 182,
     profile: "https://www.codechef.com/users/mrpoker",
     color: "#8B6F47",
+    type: "judge",
   },
-  {
-    name: "AtCoder",
-    short: "AC",
-    category: "Programming Contests",
-    icon: null,
-    logo: atcoder,
-    solved: null,
-    profile: "https://atcoder.jp/users/MMunim",
-    color: "#222222",
-  },
+  // {
+  //   name: "AtCoder",
+  //   short: "AC",
+  //   category: "Programming Contests",
+  //   icon: null,
+  //   logo: atcoder,
+  //   solved: null,
+  //   profile: "https://atcoder.jp/users/MMunim",
+  //   color: "#222222",
+  //   type: "judge",
+  // },
   {
     name: "HackerRank",
     short: "HR",
@@ -75,6 +79,7 @@ const judges = [
     solved: null,
     profile: "https://www.hackerrank.com/profile/MMunim",
     color: "#00A35C",
+    type: "judge",
   },
   {
     name: "Dimik OJ",
@@ -85,6 +90,7 @@ const judges = [
     solved: 41,
     profile: "https://dimikoj.com/profile/yoqn",
     color: "#0D9488",
+    type: "judge",
   },
   {
     name: "GeeksforGeeks",
@@ -95,16 +101,18 @@ const judges = [
     solved: null,
     profile: "https://www.geeksforgeeks.org/profile/mmunim",
     color: "#2F8D46",
+    type: "judge",
   },
   {
     name: "VJudge",
     short: "vj",
-    category: "Coding Challenges",
+    category: "Online Judge & Contest Platform",
     icon: null,
     logo: vjudge,
     solved: 25,
     profile: "https://vjudge.net/user/MMunim",
     color: "#4285F4",
+    type: "judge",
   },
   {
     name: "Beecrowd",
@@ -115,6 +123,7 @@ const judges = [
     solved: 147,
     profile: "https://judge.beecrowd.com/en/profile/1013768",
     color: "#4A90E2",
+    type: "judge",
   },
   {
     name: "CSES",
@@ -125,6 +134,7 @@ const judges = [
     solved: 3,
     profile: "https://cses.fi/user/421329",
     color: "#3478A8",
+    type: "judge",
   },
   {
     name: "Kaggle",
@@ -135,6 +145,7 @@ const judges = [
     solved: null,
     profile: "https://www.kaggle.com/munim9",
     color: "#20BEFF",
+    type: "community",
   },
   {
     name: "Stack Overflow",
@@ -145,21 +156,29 @@ const judges = [
     solved: null,
     profile: "https://stackoverflow.com/users/29070864/munim",
     color: "#F48024",
+    type: "community",
   },
   {
-  name: "SlideShare",
-  short: "SS",
-  category: "Presentation & Knowledge Sharing",
-  icon: null,
-  logo: slideshare,
-  solved: null,
-  profile: "https://www.slideshare.net/0323643802",
-  color: "#0086FF",
-},
+    name: "SlideShare",
+    short: "SS",
+    category: "Presentation & Knowledge Sharing",
+    icon: null,
+    logo: slideshare,
+    solved: null,
+    profile: "https://www.slideshare.net/0323643802",
+    color: "#0086FF",
+    type: "community",
+  },
 ];
 
 const CompetitiveProgramming = () => {
-  const activeProfiles = judges.filter((judge) => judge.profile).length;
+  const onlineJudgeCount = judges.filter(
+    (judge) => judge.type === "judge",
+  ).length;
+
+  const communityCount = judges.filter(
+    (judge) => judge.type === "community",
+  ).length;
 
   const totalSolved = judges.reduce(
     (total, judge) => total + (Number(judge.solved) || 0),
@@ -252,7 +271,7 @@ const CompetitiveProgramming = () => {
                   Online judges
                 </p>
                 <p className="mt-1 text-2xl font-bold text-[var(--color-text-primary)]">
-                  {judges.length}
+                  {onlineJudgeCount.toString().padStart(2, "0")}
                   <span className="ml-1 text-sm font-normal text-[var(--color-text-muted)]">
                     platforms
                   </span>
@@ -264,16 +283,16 @@ const CompetitiveProgramming = () => {
           <div className="cp-overview-item">
             <div className="flex items-center gap-3">
               <div className="cp-overview-icon">
-                <Trophy size={19} />
+                <Braces size={19} />
               </div>
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]">
-                  Profiles added
+                  Developer ecosystem
                 </p>
                 <p className="mt-1 text-2xl font-bold text-[var(--color-text-primary)]">
-                  {activeProfiles.toString().padStart(2, "0")}
+                  {communityCount.toString().padStart(2, "0")}
                   <span className="ml-1 text-sm font-normal text-[var(--color-text-muted)]">
-                    / {judges.length}
+                    communities
                   </span>
                 </p>
               </div>
@@ -333,6 +352,10 @@ const CompetitiveProgramming = () => {
                   <p className="mt-1 text-[11px] text-[var(--color-text-muted)]">
                     {judge.category}
                   </p>
+
+                  <span className="mt-1 inline-block font-mono text-[10px] font-medium text-[var(--color-accent)]">
+                    #{judge.type === "judge" ? "online-judge" : judge.type}
+                  </span>
                 </div>
 
                 <div className="mt-5 flex items-end justify-between border-t border-[var(--color-border)] pt-4">

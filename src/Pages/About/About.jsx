@@ -1,24 +1,24 @@
-
 import React from "react";
-import {
-  Code2,
-  GraduationCap,
-  MapPin,
-  Terminal,
-  Trophy,
-} from "lucide-react";
+import { Code2, GraduationCap, MapPin, Terminal, Trophy } from "lucide-react";
 
 import aboutPic from "../../assets/aboutpic.png";
 import "./About.css";
 
 const About = () => {
+  const today = new Date();
+
+  const newspaperDate = today.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
   return (
     <section
       id="about"
       className="about-editorial bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]"
     >
-      <div className="mx-auto max-w-7xl px-2 py-20 lg:py-28">
-
+      <div className="mx-auto max-w-7xl px-5 py-20 lg:py-28 border border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
         {/* Main headline */}
         <header className="about-headline-section">
           <div className="about-category">
@@ -34,18 +34,15 @@ const About = () => {
               BY <strong>MD. SHAHAN AL MUNIM</strong>
             </span>
 
-            <span>COMPETITIVE PROGRAMMER & SOFTWARE DEVELOPER</span>
+            <span>{newspaperDate}</span>
           </div>
         </header>
 
         {/* Featured editorial layout */}
         <div className="about-feature-grid">
-
           {/* Left introduction */}
           <div className="about-side-column">
-            <span className="about-column-heading">
-              THE INTRODUCTION
-            </span>
+            <span className="about-column-heading">THE INTRODUCTION</span>
 
             <p className="about-dropcap">
               I'm a Competitive Programmer and Software Developer passionate
@@ -54,8 +51,8 @@ const About = () => {
             </p>
 
             <p>
-              Currently pursuing a degree in Computer Science and Engineering
-              at World University of Bangladesh, I dedicate much of my time to
+              Currently pursuing a degree in Computer Science and Engineering at
+              World University of Bangladesh, I dedicate much of my time to
               strengthening my technical foundation.
             </p>
 
@@ -67,8 +64,8 @@ const About = () => {
             <div className="about-side-note">
               <span className="about-note-number">01 / PROFILE</span>
               <p>
-                Building a strong foundation through consistency, curiosity,
-                and continuous learning.
+                Building a strong foundation through consistency, curiosity, and
+                continuous learning.
               </p>
             </div>
           </div>
@@ -96,9 +93,7 @@ const About = () => {
 
           {/* Right highlights */}
           <aside className="about-highlights">
-            <span className="about-column-heading">
-              AT A GLANCE
-            </span>
+            <span className="about-column-heading">AT A GLANCE</span>
 
             <div className="about-stat">
               <span className="about-stat-icon">
@@ -130,14 +125,20 @@ const About = () => {
               </div>
             </div>
 
+            <div className="about-stat">
+              <span className="about-stat-icon">
+                <Terminal size={18} />
+              </span>
+              <div>
+                <strong>Software Developer</strong>
+                <span>Full-Stack Development</span>
+              </div>
+            </div>
+
             <div className="about-quote">
               <span className="about-quote-mark">“</span>
-              <p>
-                Consistency beats motivation.
-              </p>
-              <span className="about-quote-author">
-                A PERSONAL PRINCIPLE
-              </span>
+              <p>Consistency beats motivation.</p>
+              <span className="about-quote-author">A PERSONAL PRINCIPLE</span>
             </div>
           </aside>
         </div>
@@ -145,14 +146,11 @@ const About = () => {
         {/* Newspaper article body */}
         <div className="about-article-section">
           <div className="about-article-heading">
-            <span className="about-column-heading">
-              THE STORY SO FAR
-            </span>
+            <span className="about-column-heading">THE STORY SO FAR</span>
             <span className="about-article-index">02 — 04</span>
           </div>
 
           <div className="about-article-columns">
-
             <article>
               <h3>Learning to think in algorithms</h3>
 
@@ -164,10 +162,10 @@ const About = () => {
               </p>
 
               <p>
-                I enjoy breaking down challenging problems, exploring
-                different approaches, optimizing solutions, and understanding
-                why an algorithm works. Every problem teaches me something
-                new about logic, efficiency, and persistence.
+                I enjoy breaking down challenging problems, exploring different
+                approaches, optimizing solutions, and understanding why an
+                algorithm works. Every problem teaches me something new about
+                logic, efficiency, and persistence.
               </p>
             </article>
 
@@ -187,8 +185,8 @@ const About = () => {
               </p>
 
               <p>
-                I enjoy turning ideas into practical digital experiences
-                where usability, maintainability, and performance matter.
+                I enjoy turning ideas into practical digital experiences where
+                usability, maintainability, and performance matter.
               </p>
             </article>
 
@@ -196,16 +194,16 @@ const About = () => {
               <h3>Looking ahead</h3>
 
               <p>
-                I'm continuously learning, building, and challenging myself
-                to become a better Software Engineer. I'm particularly
-                interested in combining strong problem-solving skills with
-                practical development experience.
+                I'm continuously learning, building, and challenging myself to
+                become a better Software Engineer. I'm particularly interested
+                in combining strong problem-solving skills with practical
+                development experience.
               </p>
 
               <p>
-                My goal is to create impactful, efficient, and scalable
-                software solutions while staying curious about emerging
-                technologies and new ways to solve real-world problems.
+                My goal is to create impactful, efficient, and scalable software
+                solutions while staying curious about emerging technologies and
+                new ways to solve real-world problems.
               </p>
 
               <p>
@@ -214,7 +212,6 @@ const About = () => {
                 meaningful things.
               </p>
             </article>
-
           </div>
         </div>
 
@@ -227,7 +224,6 @@ const About = () => {
 
           <span>THANK YOU FOR READING</span>
         </div>
-
       </div>
     </section>
   );

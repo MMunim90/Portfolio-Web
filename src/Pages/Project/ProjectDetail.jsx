@@ -317,13 +317,15 @@ const ProjectDetail = () => {
               Explore more projects and discover what I've been building.
             </p>
 
-            <Link
-              to="/#projects"
+            <a
+              href="https://github.com/MMunim90"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[var(--color-accent-dark)] transition duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               Explore More Projects
               <ArrowUpRight size={17} />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

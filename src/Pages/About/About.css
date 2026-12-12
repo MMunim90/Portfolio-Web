@@ -4,6 +4,39 @@
   --about-ink: var(--color-text-primary);
   --about-muted: var(--color-text-secondary);
   --about-line: var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Folded paper corner */
+.about-editorial > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-editorial > div::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 56px;
+  height: 56px;
+  background: var(--color-bg-primary);
+  clip-path: polygon(0 0, 100% 100%, 100% 0);
+  z-index: 5;
+  filter: drop-shadow(-2px 2px 3px rgba(0, 0, 0, 0.12));
+}
+
+.about-editorial > div::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55px;
+  height: 55px;
+  background: var(--color-border);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  z-index: 4;
 }
 
 /* Headline */
